@@ -1,0 +1,667 @@
+@{ ViewBag.Title = "Academic Records"; }
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- DevExtreme CSS -->
+<link rel="stylesheet" href="https://cdn3.devexpress.com/jslib/25.2.6/css/dx.light.css" />
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<style>
+    body {
+        background-color: #ffffff;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #333;
+    }
+
+    /* ===== OLD BLUE HEADER STYLE ===== */
+    .dx-datagrid-headers {
+        background-color: #0078d4 !important;
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+        .dx-datagrid-headers .dx-header-row > td {
+            background-color: #0078d4 !important;
+            color: #ffffff !important;
+            padding: 0.5rem 0.4rem;
+            border-right: 1px solid rgba(255,255,255,0.15);
+            vertical-align: middle;
+        }
+
+        .dx-datagrid-headers .dx-datagrid-text-content {
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dx-datagrid-headers .dx-icon,
+        .dx-datagrid-headers .dx-column-indicators .dx-icon,
+        .dx-datagrid-headers .dx-header-filter,
+        .dx-datagrid-headers .dx-header-filter-empty,
+        .dx-datagrid-headers .dx-sort,
+        .dx-datagrid-headers .dx-sort-up,
+        .dx-datagrid-headers .dx-sort-down,
+        .dx-datagrid-headers .dx-column-indicators .dx-header-filter,
+        .dx-datagrid-headers .dx-column-indicators .dx-header-filter-empty {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+        }
+
+            .dx-datagrid-headers .dx-header-filter:hover,
+            .dx-datagrid-headers .dx-column-indicators .dx-header-filter:hover {
+                color: #e0e0e0 !important;
+            }
+
+    /* ===== FILTER ROW ===== */
+    .dx-datagrid .dx-filter-row {
+        background-color: #f8f9fa;
+    }
+
+        .dx-datagrid .dx-filter-row > td {
+            padding: 0.4rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .dx-datagrid .dx-filter-row .dx-texteditor-input {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.4rem;
+            height: 28px;
+        }
+
+        .dx-datagrid .dx-filter-row .dx-texteditor-container {
+            position: relative;
+        }
+
+            .dx-datagrid .dx-filter-row .dx-texteditor-container::before {
+                content: "\f002";
+                font-family: "Font Awesome 6 Free";
+                font-weight: 900;
+                position: absolute;
+                left: 8px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #6c757d;
+                font-size: 12px;
+                z-index: 10;
+                pointer-events: none;
+            }
+
+        .dx-datagrid .dx-filter-row .dx-texteditor.dx-editor-outlined .dx-texteditor-input,
+        .dx-datagrid .dx-filter-row .dx-texteditor.dx-editor-filled .dx-texteditor-input {
+            padding-left: 28px !important;
+        }
+
+        /* Search icon in filter row - kept visible */
+        .dx-datagrid .dx-filter-row .dx-icon-search,
+        .dx-datagrid .dx-filter-row .dx-texteditor .dx-icon-search {
+            display: inline-block !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+        }
+
+    /* Search panel (top search box) icon fix */
+    .dx-searchbox .dx-icon-search,
+    .dx-searchbox .dx-icon-search::before {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        font-size: 16px !important;
+        color: #57606a !important;
+    }
+
+    .dx-searchbox .dx-texteditor-input {
+        padding-left: 36px !important;
+    }
+
+    .dx-searchbox .dx-placeholder::before {
+        padding-left: 36px !important;
+    }
+
+    /* ===== DATA ROWS ===== */
+    .dx-datagrid .dx-data-row > td {
+        padding: 0.6rem 0.4rem;
+        border-bottom: 1px solid #e9ecef;
+        font-size: 0.85rem;
+        vertical-align: middle;
+    }
+
+    .dx-datagrid .dx-row:hover {
+        background-color: #f8f9fa;
+    }
+
+    /* ===== ACTION BUTTONS ===== */
+    .dx-datagrid .dx-command-edit {
+        width: 120px !important;
+        min-width: 120px !important;
+        text-align: center !important;
+    }
+
+        .dx-datagrid .dx-command-edit .dx-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            margin: 0 2px;
+            text-decoration: none;
+        }
+
+        .dx-datagrid .dx-command-edit .dx-link-edit {
+            color: #0078d4;
+        }
+
+        .dx-datagrid .dx-command-edit .dx-link-delete {
+            color: #dc3545;
+        }
+
+        /* Add Academic Button in Action Column */
+        .dx-datagrid .dx-command-edit .dx-link-add-academic {
+            color: #28a745;
+        }
+
+    /* ===== FORM STYLING ===== */
+    .form-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.4rem;
+        text-transform: none;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.9rem;
+        color: #333;
+        background-color: #ffffff;
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0078d4;
+            box-shadow: 0 0 0 0.2rem rgba(0, 120, 212, 0.25);
+        }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+        font-weight: 500;
+        font-size: 0.85rem;
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+    }
+
+    .btn-primary {
+        background-color: #0078d4;
+        border-color: #0078d4;
+    }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        color: #fff;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+
+    /* ===== PAGE HEADER ===== */
+    .page-header h2 {
+        font-weight: 700;
+        color: #333;
+        font-size: 1.5rem;
+    }
+
+    .page-header p {
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    /* ===== CARD ===== */
+    .app-card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 1.25rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .panel-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    /* ===== VALIDATION ===== */
+    .text-danger-custom {
+        font-size: 0.75rem;
+        color: #dc3545;
+        margin-top: 0.2rem;
+    }
+
+    /* ===== IMAGE PREVIEW ===== */
+    #imgPreview {
+        max-width: 100px;
+        max-height: 100px;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        margin-top: 0.5rem;
+    }
+
+    /* ===== MODAL STYLES ===== */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+    .modal-box {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 900px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .modal-header {
+        background: #0078d4;
+        color: #ffffff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 8px 8px 0 0;
+    }
+
+        .modal-header h5 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+            /* Employee name in title styling */
+            .modal-header h5 .employee-name {
+                font-weight: 400;
+                font-size: 0.95em;
+                opacity: 0.95;
+            }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: background 0.2s;
+        margin-left: auto;
+    }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    /* Attach File Section */
+    .attach-section {
+        margin-top: 1rem;
+    }
+
+    .attach-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+    }
+
+    .attach-input {
+        flex: 1;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.9rem;
+        background: #f8f9fa;
+    }
+
+    .btn-remove-file {
+        background: #ffffff;
+        border: 1px solid #ced4da;
+        color: #6c757d;
+        padding: 0.4rem 1rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+        .btn-remove-file:hover {
+            background: #f8f9fa;
+        }
+
+    .btn-browse-file {
+        background: #0078d4;
+        color: #ffffff;
+        border: none;
+        padding: 0.4rem 1.25rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-browse-file:hover {
+            background: #005a9e;
+        }
+
+    .file-display-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 8px 12px;
+        margin-top: 8px;
+        font-size: 0.9rem;
+        color: #333;
+    }
+
+    .file-remove-x {
+        color: #6c757d;
+        cursor: pointer;
+        font-size: 1.2rem;
+        line-height: 1;
+        padding: 2px 6px;
+        border-radius: 4px;
+        transition: all 0.2s;
+    }
+
+        .file-remove-x:hover {
+            color: #dc3545;
+            background: #f8d7da;
+        }
+
+    /* Document Table */
+    .doc-table {
+        width: 100%;
+        margin-top: 1.5rem;
+        border-collapse: collapse;
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+        .doc-table thead {
+            background: #0078d4;
+            color: #ffffff;
+        }
+
+            .doc-table thead th {
+                padding: 10px 12px;
+                font-size: 0.85rem;
+                font-weight: 600;
+                text-align: left;
+            }
+
+        .doc-table tbody td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.85rem;
+            color: #333;
+        }
+
+        .doc-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 15px 20px;
+        border-top: 1px solid #dee2e6;
+    }
+
+    .btn-modal-close {
+        background: #6c757d;
+        color: #ffffff;
+        border: none;
+        padding: 0.4rem 1.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-close:hover {
+            background: #5a6268;
+        }
+
+    .btn-modal-save {
+        background: #0078d4;
+        color: #ffffff;
+        border: none;
+        padding: 0.4rem 1.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-save:hover {
+            background: #005a9e;
+        }
+
+    .btn-modal-next {
+        background: #28a745;
+        color: #ffffff;
+        border: none;
+        padding: 0.4rem 1.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-next:hover {
+            background: #218838;
+        }
+
+    .btn-modal-cancel {
+        background: #dc3545;
+        color: #ffffff;
+        border: none;
+        padding: 0.4rem 1.5rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-cancel:hover {
+            background: #c82333;
+        }
+</style>
+
+<div class="container-fluid my-4 px-4">
+
+    <div class="page-header mb-4">
+        <h2>Academic Records</h2>
+        <p class="mb-0">
+            Manage employee qualifications, institutions, grades and academic history.
+        </p>
+    </div>
+
+    <div class="app-card">
+        <div class="panel-title">
+            Academic Records
+        </div>
+        <div id="academicGrid"></div>
+    </div>
+
+</div>
+
+<!-- ========== MODAL: ADD/EDIT ACADEMIC RECORD ========== -->
+<div id="academicModal" class="modal-overlay">
+    <div class="modal-box">
+        <!-- Header -->
+        <div class="modal-header">
+            <h5 id="employeeNameInTitle">ADD ACADEMIC RECORD</h5>
+            <button class="modal-close" onclick="closeAcademicModal()">&times;</button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+            <input type="hidden" id="Id" value="0" />
+            <input type="hidden" id="EmployeeId" value="" />
+
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Qualification <span class="text-danger">*</span></label>
+                    <!-- ✅ SANITIZE: Only letters, spaces, dots, hyphens -->
+                    <input type="text" id="Qualification" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errQualification"></small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Institute <span class="text-danger">*</span></label>
+                    <!-- ✅ SANITIZE: Only letters, spaces, dots, hyphens -->
+                    <input type="text" id="Institution" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errInstitution"></small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Major Subjects</label>
+                    <!-- ✅ SANITIZE: Only letters, spaces, dots, hyphens -->
+                    <input type="text" id="MajorSubjects" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Grade</label>
+                    <input type="text" id="Grade" class="form-control">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Country</label>
+                    <!-- ✅ SANITIZE: Only letters, spaces, dots, hyphens -->
+                    <input type="text" id="Country" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">City</label>
+                    <!-- ✅ SANITIZE: Only letters, spaces, dots, hyphens -->
+                    <input type="text" id="City" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Percentage</label>
+                    <input type="number" id="Percentage" class="form-control">
+                    <small class="text-danger-custom" id="errPercentage"></small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Passing Year</label>
+                    <input type="number" id="PassingYear" class="form-control">
+                    <small class="text-danger-custom" id="errPassingYear"></small>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">CGPA</label>
+                    <input type="number" step="0.01" id="CGPA" class="form-control">
+                    <small class="text-danger-custom" id="errCGPA"></small>
+                </div>
+
+                <!-- Employee Name Display (Read-only) - HIDDEN -->
+                <div class="col-md-4 d-none">
+                    <label class="form-label">Employee</label>
+                    <input type="text" id="EmployeeNameDisplay" class="form-control" readonly style="background-color: #e9ecef;">
+                </div>
+
+                <!-- Attach File Section -->
+                <div class="col-md-8">
+                    <label class="form-label">Attach Document</label>
+                    <div class="attach-row">
+                        <input type="text" id="fileDisplayName" class="attach-input" readonly placeholder="No file selected">
+                        <button type="button" class="btn-remove-file" onclick="clearFile()">Remove</button>
+                        <button type="button" class="btn-browse-file" onclick="document.getElementById('DocumentImage').click()">Browse ..</button>
+                        <input type="file" id="DocumentImage" style="display: none;" onchange="handleFileSelect(this)">
+                    </div>
+                    <div id="selectedFileDisplay" class="file-display-box" style="display: none;">
+                        <span id="selectedFileName"></span>
+                        <span class="file-remove-x" onclick="clearFile()">&times;</span>
+                    </div>
+                    <div id="previewContainer"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+            <button class="btn-modal-close" onclick="closeAcademicModal()">Close</button>
+            <button id="btnCancel" class="btn-modal-cancel d-none" onclick="clearForm()">Clear</button>
+            <button id="btnSave" class="btn-modal-save">Save</button>
+            <button id="btnNext" class="btn-modal-next">Next</button>
+        </div>
+    </div>
+</div>
+
+<!-- Dynamic Notification Toast Layer -->
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+    <div id="appToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage" style="font-weight: 500;"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- DevExtreme JS -->
+    <script src="https://cdn3.devexpress.com/jslib/25.2.6/js/dx.all.js"></script>
+
+    <!-- Your custom JS -->
+    <script src="~/Scripts/academicrecord.js"></script>
+}

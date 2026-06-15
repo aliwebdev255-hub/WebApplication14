@@ -1,0 +1,847 @@
+@{
+    ViewData["Title"] = "Employee Management";
+}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- DevExtreme CSS -->
+<link rel="stylesheet" href="https://cdn3.devexpress.com/jslib/25.2.6/css/dx.light.css" />
+
+<style>
+    body {
+        background-color: #f6f8fa;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #24292f;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .page-header {
+        margin-bottom: 2.25rem;
+        border-bottom: 1px solid #d0d7de;
+        padding-bottom: 1.25rem;
+    }
+
+        .page-header h2 {
+            font-weight: 700;
+            color: #1f2328;
+            letter-spacing: -0.025em;
+        }
+
+        .page-header p {
+            color: #57606a;
+            font-size: 0.95rem;
+        }
+
+    .app-card {
+        background: #ffffff;
+        border: 1px solid #d0d7de;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(27, 31, 35, 0.03) !important;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .panel-title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #1f2328;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #57606a;
+        margin-bottom: 0.4rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+    }
+
+    .form-control, .form-select {
+        border: 1px solid #d0d7de;
+        border-radius: 8px;
+        padding: 0.625rem 0.85rem;
+        font-size: 0.95rem;
+        color: #24292f;
+        background-color: #f6f8fa;
+        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #0969da;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+            color: #24292f;
+        }
+
+        .form-control::placeholder {
+            color: #8c959f;
+            font-size: 0.9rem;
+        }
+
+    .text-danger-custom {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin-top: 0.3rem;
+        display: block;
+        color: #cf222e;
+    }
+
+    .btn {
+        font-weight: 600;
+        font-size: 0.9rem;
+        padding: 0.625rem 1.5rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .btn-save-custom {
+        background-color: #0ea5e9;
+        border-color: #0ea5e9;
+        color: #ffffff;
+    }
+
+        .btn-save-custom:hover {
+            background-color: #0284c7;
+            border-color: #0284c7;
+            color: #ffffff;
+        }
+
+    .btn-cancel-custom {
+        background-color: #ffffff;
+        border: 1px solid #d0d7de;
+        color: #24292f;
+    }
+
+        .btn-cancel-custom:hover {
+            background-color: #f3f4f6;
+            color: #24292f;
+        }
+
+    /* ===== DevExtreme Grid ===== */
+    .dx-datagrid {
+        border-radius: 10px;
+        border: 1px solid #d0d7de;
+        overflow: hidden;
+        background: #ffffff;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+    .dx-datagrid-headers {
+        background-color: #f6f8fa;
+        color: #1f2328;
+        font-weight: 700;
+        font-size: 0.95rem;
+        letter-spacing: -0.025em;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    }
+
+        .dx-datagrid-headers .dx-header-row > td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #d0d7de;
+            background: #f6f8fa;
+        }
+
+        .dx-datagrid-headers .dx-datagrid-text-content {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1f2328;
+            letter-spacing: -0.025em;
+        }
+
+    .dx-datagrid .dx-row:hover {
+        background-color: #fcfdfe;
+    }
+
+    .dx-datagrid .dx-data-row > td {
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid #f0f2f5;
+        font-size: 0.95rem;
+        color: #24292f;
+    }
+
+    .dx-datagrid .dx-data-row .fw-bold {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: #1f2328;
+        letter-spacing: -0.025em;
+    }
+
+    /* ===== FIX: Search panel icon visibility ===== */
+    .dx-searchbox .dx-icon-search,
+    .dx-searchbox .dx-icon-search::before {
+        display: inline-block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        font-size: 16px !important;
+        color: #57606a !important;
+    }
+
+    .dx-searchbox .dx-texteditor-input {
+        padding-left: 36px !important;
+    }
+
+    .dx-searchbox .dx-placeholder::before {
+        padding-left: 36px !important;
+    }
+
+    /* ===== Action Buttons in Grid ===== */
+    .dx-datagrid .dx-command-edit {
+        width: 180px !important;
+        min-width: 180px !important;
+        text-align: right !important;
+    }
+
+        .dx-datagrid .dx-command-edit .dx-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            margin: 0 2px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+            .dx-datagrid .dx-command-edit .dx-link:hover {
+                background-color: #f3f4f6;
+            }
+
+        .dx-datagrid .dx-command-edit .dx-link-edit {
+            color: #0969da;
+        }
+
+            .dx-datagrid .dx-command-edit .dx-link-edit:hover {
+                color: #054da7;
+            }
+
+        .dx-datagrid .dx-command-edit .dx-link-delete {
+            color: #cf222e;
+        }
+
+            .dx-datagrid .dx-command-edit .dx-link-delete:hover {
+                color: #a40e26;
+            }
+
+        .dx-datagrid .dx-command-edit .dx-link-print {
+            color: #1a7f37;
+        }
+
+            .dx-datagrid .dx-command-edit .dx-link-print:hover {
+                color: #146c2e;
+            }
+
+        .dx-datagrid .dx-command-edit .dx-link-academic {
+            color: #ffffff;
+            background-color: #1a7f37;
+            border: 1px solid #1a7f37;
+            font-size: 0;
+            position: relative;
+        }
+
+            .dx-datagrid .dx-command-edit .dx-link-academic:hover {
+                background-color: #146c2e;
+                border-color: #146c2e;
+            }
+
+            .dx-datagrid .dx-command-edit .dx-link-academic::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 14px;
+                height: 18px;
+                border: 1.5px solid #ffffff;
+                border-radius: 2px;
+                background: transparent;
+            }
+
+            .dx-datagrid .dx-command-edit .dx-link-academic::before {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 8px;
+                height: 1.5px;
+                background: #ffffff;
+                box-shadow: 0 -4px 0 #ffffff, 0 4px 0 #ffffff;
+                z-index: 1;
+            }
+
+    .font-monospace-custom {
+        font-family: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+    }
+
+    .badge-role {
+        background-color: #ddf4ff;
+        color: #0969da;
+        border: 1px solid rgba(9, 105, 218, 0.15);
+        font-weight: 600;
+        font-size: 0.775rem;
+        padding: 0.35rem 0.65rem;
+        border-radius: 6px;
+        display: inline-block;
+        text-transform: capitalize;
+    }
+
+    .sub-value {
+        font-size: 0.825rem;
+        color: #57606a;
+        margin-top: 0.15rem;
+    }
+
+    /* ===== MODAL ===== */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1040;
+        display: none;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+    .modal-box {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 100%;
+        max-width: 800px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+    }
+
+    .modal-header-custom {
+        background: #0ea5e9;
+        color: #ffffff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 8px 8px 0 0;
+    }
+
+        .modal-header-custom h5 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+    .modal-close {
+        background: none;
+        border: none;
+        color: #ffffff;
+        font-size: 1.5rem;
+        line-height: 1;
+        cursor: pointer;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        transition: background 0.2s;
+    }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 15px 20px;
+        border-top: 1px solid #e1e4e8;
+    }
+
+    .btn-modal-close {
+        background: #6c757d;
+        color: #ffffff;
+        border: none;
+        padding: 0.625rem 1.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-close:hover {
+            background: #5a6268;
+        }
+
+    .btn-modal-save {
+        background: #0ea5e9;
+        color: #ffffff;
+        border: none;
+        padding: 0.625rem 1.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-save:hover {
+            background: #0284c7;
+        }
+
+    .btn-modal-save-next {
+        background: #1a7f37;
+        color: #ffffff;
+        border: none;
+        padding: 0.625rem 1.5rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+        .btn-modal-save-next:hover {
+            background: #146c2e;
+        }
+
+    /* ===== Document Table ===== */
+    .document-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+    }
+
+        .document-table th {
+            background: #f6f8fa;
+            padding: 0.75rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #57606a;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid #d0d7de;
+            text-align: left;
+        }
+
+        .document-table td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid #f0f2f5;
+            font-size: 0.9rem;
+            color: #24292f;
+        }
+
+        .document-table tr:hover td {
+            background: #fcfdfe;
+        }
+
+    /* ===== File Upload ===== */
+    .file-upload-area {
+        border: 2px dashed #d0d7de;
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        background: #f6f8fa;
+    }
+
+        .file-upload-area:hover {
+            border-color: #0969da;
+            background: #f0f7ff;
+        }
+
+    .file-selected-display {
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        background: #ddf4ff;
+        border-radius: 6px;
+        margin-top: 0.5rem;
+    }
+
+    /* ===== TOAST ===== */
+    .toast-container {
+        z-index: 9999 !important;
+    }
+
+    #appToast {
+        min-width: 280px;
+        border-radius: 8px;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+        #appToast .toast-body {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+    /* ===== Preview Container ===== */
+    #previewContainer img {
+        max-width: 120px;
+        max-height: 120px;
+        border: 1px solid #ddd;
+        padding: 2px;
+        border-radius: 4px;
+    }
+
+    /* ===== Temp Table Buttons ===== */
+    .temp-table-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        transition: all 0.2s ease;
+    }
+
+    .temp-edit-btn {
+        color: #0969da;
+        margin-right: 4px;
+    }
+
+        .temp-edit-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+    .temp-delete-btn {
+        color: #cf222e;
+    }
+
+        .temp-delete-btn:hover {
+            background-color: #ffebe9;
+        }
+</style>
+
+<div class="container my-5">
+
+    <div class="page-header">
+        <h2>Employee Management</h2>
+        <p class="mb-0">Manage details, view organizational structural assignments, and maintain active records.</p>
+    </div>
+
+    <!-- Button to Open Modal -->
+    <div class="app-card mb-3">
+        <button class="btn btn-save-custom" onclick="openEmployeeModal()">
+            + Register New Employee
+        </button>
+    </div>
+
+    <!-- DevExtreme DataGrid -->
+    <div id="employeeGrid"></div>
+</div>
+
+<!-- ========== MODAL: ADD/EDIT EMPLOYEE ========== -->
+<div id="employeeModal" class="modal-overlay">
+    <div class="modal-box">
+        <!-- Header -->
+        <div class="modal-header-custom">
+            <h5 id="modalTitle">REGISTER EMPLOYEE</h5>
+            <button class="modal-close" onclick="closeEmployeeModal()">&times;</button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body">
+            <input type="hidden" id="EmployeeId" value="0" />
+
+            <!-- Row 1 -->
+            <div class="row g-4">
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Employee Name <span class="text-danger">*</span></label>
+                    <input type="text" id="EmployeeName" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errName"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Father Name <span class="text-danger">*</span></label>
+                    <input type="text" id="FatherName" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errFather"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">CNIC Number <span class="text-danger">*</span></label>
+                    <input type="text" id="CNIC" class="form-control font-monospace-custom" placeholder="00000-0000000-0">
+                    <small class="text-danger-custom" id="errCnic"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Job Role <span class="text-danger">*</span></label>
+                    <select id="RoleId" class="form-select">
+                        <option value="">Select Role</option>
+                    </select>
+                    <small class="text-danger-custom" id="errJob"></small>
+                </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="row g-4 mt-1">
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Date of Birth <span class="text-danger">*</span></label>
+                    <input type="date" id="DateOfBirth" class="form-control">
+                    <small class="text-danger-custom" id="errDob"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Gender <span class="text-danger">*</span></label>
+                    <select id="Gender" class="form-select">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    <small class="text-danger-custom" id="errGender"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Phone Contact <span class="text-danger">*</span></label>
+                    <input type="text" id="PhoneNo" class="form-control font-monospace-custom" value="+92">
+                    <small class="text-danger-custom" id="errPhone"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6 d-flex align-items-center pt-4">
+                    <div class="form-check">
+                        <input type="checkbox" id="SmsStatus" class="form-check-input" style="width: 20px; height: 20px; cursor: pointer;">
+                        <label class="form-check-label ms-2 fw-semibold" for="SmsStatus" style="color: #57606a; cursor: pointer; user-select: none;">IS MARRIED</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== ROW 3: IMAGE UPLOAD (SIRF YEH ADD HUA) ===== -->
+            <div class="row g-4 mt-1">
+                <div class="col-xl-4 col-md-6">
+                    <label class="form-label">Employee Image</label>
+
+                    <!-- File Input Row -->
+                    <div class="d-flex gap-2">
+                        @*<input type="text" id="fileDisplayName" class="form-control" readonly placeholder="No file selected" style="background: #f6f8fa;">*@
+                        <button type="button" class="btn btn-cancel-custom" onclick="clearEmployeeImage()">Remove</button>
+                        <button type="button" class="btn btn-save-custom" onclick="document.getElementById('EmployeeImage').click()">Browse</button>
+                        <input type="file" id="EmployeeImage" name="EmployeeImage" style="display: none;" accept="image/*" onchange="handleEmployeeImage(this)">
+                    </div>
+
+                    <!-- Preview -->
+                    <div class="mt-2 text-center p-2" style="background: #f6f8fa; border-radius: 8px; min-height: 100px;">
+                        @*<div id="imagePlaceholder">
+                            <i class="fas fa-user" style="font-size: 2.5rem; color: #d0d7de;"></i>
+                            <p class="mb-0 small" style="color: #8c959f;">No Image</p>
+                        </div>*@
+                        <img id="imgPreview" src="" style="max-width: 120px; max-height: 120px; border-radius: 8px; display: none;">
+                    </div>
+
+                    <input type="hidden" id="image" name="image">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer">
+            <button class="btn-modal-close" onclick="closeEmployeeModal()">Close</button>
+            <button id="btnSave" class="btn-modal-save" onclick="saveEmployee()">Save Employee</button>
+        </div>
+    </div>
+</div>
+
+<!-- ========== MODAL: ADD/EDIT ACADEMIC RECORD ========== -->
+<div id="academicModal" class="modal-overlay">
+    <div class="modal-box">
+
+        <div class="modal-header-custom">
+            <h5 id="academicModalTitle">ADD ACADEMIC RECORD</h5>
+            <button class="modal-close" onclick="closeAcademicModal()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="AcademicId" value="0" />
+            <input type="hidden" id="AcademicEmployeeId" />
+            <input type="hidden" id="AcademicEmployeeName" />
+
+            <div class="row g-4">
+                <div class="col-xl-6 col-md-6">
+                    <label class="form-label">Qualification <span class="text-danger">*</span></label>
+                    <input type="text" id="Qualification" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errQualification"></small>
+                </div>
+
+                <div class="col-xl-6 col-md-6">
+                    <label class="form-label">Institution <span class="text-danger">*</span></label>
+                    <input type="text" id="Institution" class="form-control" oninput="sanitizeName(this)">
+                    <small class="text-danger-custom" id="errInstitution"></small>
+                </div>
+            </div>
+
+            <div class="row g-4 mt-1">
+                <div class="col-xl-4 col-md-6">
+                    <label class="form-label">Major Subjects</label>
+                    <input type="text" id="MajorSubjects" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <label class="form-label">Grade</label>
+                    <input type="text" id="Grade" class="form-control">
+                </div>
+
+                <div class="col-xl-4 col-md-6">
+                    <label class="form-label">Passing Year</label>
+                    <input type="number" id="PassingYear" class="form-control">
+                    <small class="text-danger-custom" id="errPassingYear"></small>
+                </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="row g-4 mt-1">
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Country</label>
+                    <input type="text" id="Country" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">City</label>
+                    <input type="text" id="City" class="form-control" oninput="sanitizeName(this)">
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">Percentage</label>
+                    <input type="number" id="Percentage" class="form-control">
+                    <small class="text-danger-custom" id="errPercentage"></small>
+                </div>
+
+                <div class="col-xl-3 col-md-6">
+                    <label class="form-label">CGPA</label>
+                    <input type="number" id="CGPA" class="form-control">
+                    <small class="text-danger-custom" id="errCGPA"></small>
+                </div>
+            </div>
+
+            <!-- Row 4: File Upload -->
+            <div class="row g-4 mt-1">
+                <div class="col-12">
+                    <label class="form-label">Document Image</label>
+                    <input type="file" id="DocumentImage" class="form-control" onchange="handleAcademicFileSelect(this)">
+                    <div id="previewContainer"></div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn-modal-close" onclick="closeAcademicModal()">Close</button>
+                <button id="btnSaveAcademic" class="btn-modal-save" onclick="saveAcademicRecord()">Save</button>
+            </div>
+
+            <!-- ========== TEMP ACADEMIC RECORDS TABLE ========== -->
+            <div class="row g-4 mt-3">
+                <div class="col-12">
+                    <hr style="border-color: #d0d7de; margin: 0.5rem 0 1rem 0;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 style="font-weight: 700; color: #1f2328; font-size: 0.95rem; margin: 0;">
+                            <i class="fas fa-list" style="margin-right: 6px;"></i>Academic Records
+                        </h6>
+                        <span id="recordCountBadge" class="badge" style="background: #0ea5e9; font-size: 0.8rem; padding: 0.35rem 0.65rem;">0</span>
+                    </div>
+
+                    <div style="border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; max-height: 250px; overflow-y: auto;">
+                        <table class="document-table mb-0">
+                            <thead>
+                                <tr>
+                                    <th style="width: 25%;">Qualification</th>
+                                    <th style="width: 25%;">Institution</th>
+                                    <th style="width: 12%;">Grade</th>
+                                    <th style="width: 12%;">Year</th>
+                                    <th style="width: 12%;">%</th>
+                                    <th style="width: 14%; text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tempAcademicTableBody">
+                                <tr id="emptyAcademicRow">
+                                    <td colspan="6" style="text-align: center; color: #8c959f; padding: 20px; font-style: italic;">
+                                        No academic records found for this employee.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ========== TOAST NOTIFICATION ========== -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="appToast" class="toast text-white" role="alert">
+        <div class="d-flex">
+            <div id="toastMessage" class="toast-body"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- ===== INLINE JAVASCRIPT FOR IMAGE HANDLING ===== -->
+<script>
+    function handleEmployeeImage(input) {
+        if (input.files && input.files[0]) {
+            var file = input.files[0];
+            document.getElementById('fileDisplayName').value = file.name;
+            document.getElementById('imagePlaceholder').style.display = 'none';
+
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var img = document.getElementById('imgPreview');
+                img.src = e.target.result;
+                img.style.display = 'inline-block';
+            };
+            reader.readAsDataURL(file);
+        }
+    }
+
+    function clearEmployeeImage() {
+        document.getElementById('EmployeeImage').value = '';
+        document.getElementById('fileDisplayName').value = '';
+        document.getElementById('fileDisplayName').placeholder = 'No file selected';
+        document.getElementById('imgPreview').src = '';
+        document.getElementById('imgPreview').style.display = 'none';
+        document.getElementById('imagePlaceholder').style.display = 'block';
+        document.getElementById('image').value = '';
+    }
+
+    function setEmployeeImage(imagePath) {
+        if (imagePath && imagePath !== '') {
+            document.getElementById('imgPreview').src = imagePath;
+            document.getElementById('imgPreview').style.display = 'inline-block';
+            document.getElementById('imagePlaceholder').style.display = 'none';
+            document.getElementById('fileDisplayName').value = imagePath.split('/').pop();
+            document.getElementById('image').value = imagePath;
+        }
+    }
+</script>
+
+@section Scripts {
+    <!-- DevExtreme JS -->
+    <script src="https://cdn3.devexpress.com/jslib/25.2.6/js/dx.all.js"></script>
+
+    <!-- Your custom JS -->
+    <script src="~/Scripts/employee.js?v=2"></script>
+}
